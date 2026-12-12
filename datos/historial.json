@@ -2,6 +2,62 @@
  "fuente": "deCampoaCampo",
  "registros": [
   {
+   "fecha": "2026-12-02",
+   "precios": {
+    "granos": {
+     "Soja": 575000,
+     "Sorgo": 297110,
+     "Trigo": 313170,
+     "Maíz": 282660
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-03",
+   "precios": {
+    "granos": {
+     "Soja": 575000,
+     "Trigo": 318600,
+     "Maíz": 288000
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-04",
+   "precios": {
+    "granos": {
+     "Soja": 575000,
+     "Girasol": 693160,
+     "Trigo": 322400,
+     "Maíz": 290000
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-09",
+   "precios": {
+    "granos": {
+     "Soja": 575000,
+     "Sorgo": 298960,
+     "Girasol": 646400,
+     "Trigo": 326430,
+     "Maíz": 290880
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-10",
+   "precios": {
+    "granos": {
+     "Soja": 570000,
+     "Sorgo": 299515,
+     "Girasol": 647600,
+     "Trigo": 331900,
+     "Maíz": 292000
+    }
+   }
+  },
+  {
    "fecha": "2026-12-12",
    "periodoFaena": "Cierre del 11/12/2026",
    "periodoInvernada": "Semana 05/12 – 12/12",

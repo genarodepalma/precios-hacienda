@@ -1,6 +1,6 @@
 {
  "fuente": "deCampoaCampo",
- "actualizado": "2026-12-12T23:05:47.894Z",
+ "actualizado": "2026-12-12T23:22:49.691Z",
  "secciones": {
   "faena": {
    "titulo": "Faena",
@@ -336,6 +336,61 @@
      "precioAnterior": 1142000,
      "precioAnteriorUsd": 697.4,
      "cabezasAnterior": 4386
+    }
+   ]
+  },
+  "granos": {
+   "titulo": "Granos",
+   "unidad": "tn",
+   "periodoActual": "Pizarra del 10/12/2026",
+   "periodoAnterior": "Pizarra del 09/12/2026",
+   "dolarActual": 1629,
+   "dolarAnterior": 1629,
+   "categorias": [
+    {
+     "categoria": "Soja",
+     "precio": 570000,
+     "precioUsd": 349.91,
+     "cabezas": null,
+     "precioAnterior": 575000,
+     "precioAnteriorUsd": 352.98,
+     "cabezasAnterior": null
+    },
+    {
+     "categoria": "Maíz",
+     "precio": 292000,
+     "precioUsd": 179.25,
+     "cabezas": null,
+     "precioAnterior": 290880,
+     "precioAnteriorUsd": 178.56,
+     "cabezasAnterior": null
+    },
+    {
+     "categoria": "Trigo",
+     "precio": 331900,
+     "precioUsd": 203.74,
+     "cabezas": null,
+     "precioAnterior": 326430,
+     "precioAnteriorUsd": 200.39,
+     "cabezasAnterior": null
+    },
+    {
+     "categoria": "Girasol",
+     "precio": 647600,
+     "precioUsd": 397.54,
+     "cabezas": null,
+     "precioAnterior": 646400,
+     "precioAnteriorUsd": 396.81,
+     "cabezasAnterior": null
+    },
+    {
+     "categoria": "Sorgo",
+     "precio": 299515,
+     "precioUsd": 183.86,
+     "cabezas": null,
+     "precioAnterior": 298960,
+     "precioAnteriorUsd": 183.52,
+     "cabezasAnterior": null
     }
    ]
   }
