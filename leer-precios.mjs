@@ -1,7 +1,7 @@
 // Ayudante de precios:
 // - Hacienda: copia los precios que publica deCampoaCampo (páginas públicas "Precios de Faena" e "Invernada").
 // - Granos: copia la pizarra de la Cámara Arbitral de Cereales de la Bolsa de Comercio de Rosario,
-//   y la cebada forrajera de Bahía Blanca desde la página de Cámaras Arbitrales de la Bolsa de Cereales (Buenos Aires).
+//   y la cebada forrajera de la Cámara Arbitral de la Bolsa de Cereales y Productos de Bahía Blanca (bcp.org.ar).
 // Guarda todo en datos/precios.json (lo último) y datos/historial.json (un registro por día, para los gráficos).
 // Corre solo en GitHub todos los días. Sin librerías externas (Node 20).
 import { readFile, writeFile } from "node:fs/promises";
@@ -17,7 +17,8 @@ export const SECCIONES = [
 ];
 
 const URL_GRANOS = "https://www.bcr.com.ar/es/mercados/mercado-de-granos/cotizaciones/cotizaciones-locales-0";
-const URL_CAMARAS = "https://www.bolsadecereales.com/camara-arbitral";
+// Consulta pública de precios de Cámara por día (Puerto 1 = Bahía Blanca, Cereal 9 = Cebada, Unidad 0 = US$/tn)
+const URL_CEBADA_BHI = (iso) => { const [a, m, d] = iso.split("-").map(Number); return `https://bcp.org.ar/cotizaciones/precios_dia.asp?Tipo=Dia&DiaPrecio=${d}&MesPrecio=${m}&AnoPrecio=${a}&Puerto=1&Cereal=9&Unidad=0`; };
 const URL_DOLAR = "https://dolarapi.com/v1/dolares/mayorista"; // los granos se negocian con el dólar mayorista
 
 const num = (v) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
@@ -66,27 +67,13 @@ export function interpretarPizarra(html) {
   return { dias, granos };
 }
 
-// Cebada forrajera en Bahía Blanca: la Cámara la cotiza en dólares por tonelada (tabla "Dólares/TN").
-// Devuelve { fecha: "2026-12-10", actual: 183, anterior: 185 } (null si figura "s/c", sin cotización).
-const aNumeroSimple = (t) => {
-  const l = String(t).replace(/[$\s]/g, "");
-  if (!/^[\d.,]+$/.test(l)) return null;
-  return Number(l.includes(",") ? l.replace(/\./g, "").replace(",", ".") : l);
-};
+// Cebada en Bahía Blanca: la respuesta trae una fila "Bahía Blanca | 10-Diciembre-2026 | Cebada | 183.00 | U$S/ton".
+// Devuelve el precio en US$/tn, o null si ese día no hubo cotización.
 export function interpretarCebadaBahia(html) {
-  const ini = html.search(/<!--\s*Bah(&iacute;|í)a Blanca\s*-->/i);
-  if (ini < 0) throw new Error("Cebada: no se encontró el bloque de Bahía Blanca");
-  const resto = html.slice(ini + 10);
-  const fin = resto.search(/<!--\s*(C(&oacute;|ó)rdoba|Quequ)/i);
-  const bloque = fin > 0 ? resto.slice(0, fin) : resto.slice(0, 20000);
-  const tablaUsd = [...bloque.matchAll(/<table[\s\S]*?<\/table>/gi)].map((m) => m[0]).find((t) => /D(&oacute;|ó)lares\s*\/\s*TN/i.test(t));
-  if (!tablaUsd) throw new Error("Cebada: no se encontró la tabla en dólares de Bahía Blanca");
-  const fila = [...tablaUsd.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
-    .map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => sinEtiquetas(c[1])))
-    .find((f) => /cebada forrajera/i.test(f[0] || ""));
-  if (!fila) throw new Error("Cebada: no figura la cebada forrajera en Bahía Blanca");
-  const fecha = (html.match(/name="fecha"[^>]*value="(\d{4}-\d{2}-\d{2})"/) || [])[1] || null;
-  return { fecha, actual: aNumeroSimple(fila[1]), anterior: aNumeroSimple(fila[2]) };
+  const filas = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) =>
+    [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => sinEtiquetas(c[1])));
+  const fila = filas.find((f) => f.length >= 4 && /cebada/i.test(f[2] || "") && /^\d+(\.\d+)?$/.test(f[3] || ""));
+  return fila ? Number(fila[3]) : null;
 }
 
 const ORDEN_GRANOS = ["Soja", "Maíz", "Trigo", "Girasol", "Sorgo"];
@@ -132,20 +119,27 @@ async function principal() {
     secciones.granos = seccionGranos(pizarra, dolar);
     console.log(`Granos: ${secciones.granos.categorias.length} granos, ${secciones.granos.periodoActual}`);
 
-    // Cebada forrajera de Bahía Blanca (si falla, quedan los demás granos y se avisa)
+    // Cebada forrajera de Bahía Blanca: se consulta cada día de la pizarra (si falla, quedan los demás granos y se avisa)
     try {
-      const rc = await fetch(URL_CAMARAS, { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
-      if (!rc.ok) throw new Error(`Cebada: la página respondió ${rc.status}`);
-      cebada = interpretarCebadaBahia(await rc.text());
+      cebada = [];
+      for (const dia of pizarra.dias) {
+        const rc = await fetch(URL_CEBADA_BHI(dia), { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
+        if (!rc.ok) throw new Error(`Cebada: la página respondió ${rc.status}`);
+        cebada.push({ fecha: dia, usd: interpretarCebadaBahia(new TextDecoder("utf-8").decode(await rc.arrayBuffer())) });
+        await new Promise((ok) => setTimeout(ok, 400));
+      }
+      const conPrecio = cebada.filter((c) => c.usd);
+      const [ultima, previa] = conPrecio;
       const aPesos = (u) => (u && dolar ? Math.round(u * dolar) : null);
       secciones.granos.categorias.push({
         categoria: "Cebada forrajera (Bahía Blanca)",
-        precio: aPesos(cebada.actual), precioUsd: cebada.actual, cabezas: null,
-        precioAnterior: aPesos(cebada.anterior), precioAnteriorUsd: cebada.anterior, cabezasAnterior: null,
-        nota: `Cotiza en US$/tn${cebada.fecha ? `, cámara del ${corta(cebada.fecha)}` : ""}`,
+        precio: aPesos(ultima?.usd), precioUsd: ultima?.usd ?? null, cabezas: null,
+        precioAnterior: aPesos(previa?.usd), precioAnteriorUsd: previa?.usd ?? null, cabezasAnterior: null,
+        nota: ultima ? `Cotiza en US$/tn · cámara de Bahía Blanca del ${corta(ultima.fecha)}` : "Sin cotización en los últimos días",
       });
-      console.log(`Cebada Bahía Blanca: US$ ${cebada.actual ?? "s/c"} (anterior ${cebada.anterior ?? "s/c"})`);
+      console.log(`Cebada Bahía Blanca: ${conPrecio.map((c) => `${c.fecha} US$ ${c.usd}`).join(", ") || "sin cotización"}`);
     } catch (e) {
+      cebada = null;
       console.error(e.message);
       process.exitCode = 1;
     }
@@ -178,12 +172,13 @@ async function principal() {
       reg.precios.granos = { ...reg.precios.granos, ...Object.fromEntries(pizarra.granos.filter((g) => g.precios[i]).map((g) => [g.grano, g.precios[i]])) };
     });
   }
-  const ceb = secciones.granos?.categorias.find((c) => c.categoria.startsWith("Cebada"));
-  if (cebada?.fecha && ceb?.precio) {
-    let reg = historial.registros.find((r) => r.fecha === cebada.fecha);
-    if (!reg) { reg = { fecha: cebada.fecha, precios: {} }; historial.registros.push(reg); }
-    reg.precios.granos = { ...reg.precios.granos, [ceb.categoria]: ceb.precio };
-  }
+  // Cebada: se guarda en pesos (US$ × dólar mayorista de hoy) en el día de cada cotización
+  const dolarGranos = secciones.granos?.dolarActual;
+  (cebada || []).filter((c) => c.usd && dolarGranos).forEach((c) => {
+    let reg = historial.registros.find((r) => r.fecha === c.fecha);
+    if (!reg) { reg = { fecha: c.fecha, precios: {} }; historial.registros.push(reg); }
+    reg.precios.granos = { ...reg.precios.granos, "Cebada forrajera (Bahía Blanca)": Math.round(c.usd * dolarGranos) };
+  });
   historial.registros.sort((a, b) => a.fecha.localeCompare(b.fecha));
   await writeFile("datos/historial.json", JSON.stringify(historial, null, 1));
   console.log(`Guardado ${hoyAR}. Historial: ${historial.registros.length} días.`);

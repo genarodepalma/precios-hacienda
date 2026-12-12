@@ -14,6 +14,7 @@ jobs:
         with: { node-version: 20 }
       - run: node leer-precios.mjs
       - name: Guardar si hubo cambios
+        if: always()   # guarda lo que se pudo leer aunque una fuente haya fallado
         run: |
           git config user.name "precios-ayudante"
           git config user.email "precios-ayudante@users.noreply.github.com"
