@@ -1,6 +1,6 @@
 {
  "fuente": "deCampoaCampo",
- "actualizado": "2026-12-12T23:22:49.691Z",
+ "actualizado": "2026-12-12T23:38:40.887Z",
  "secciones": {
   "faena": {
    "titulo": "Faena",
@@ -391,6 +391,16 @@
      "precioAnterior": 298960,
      "precioAnteriorUsd": 183.52,
      "cabezasAnterior": null
+    },
+    {
+     "categoria": "Cebada forrajera (Bahía Blanca)",
+     "precio": 298107,
+     "precioUsd": 183,
+     "cabezas": null,
+     "precioAnterior": 301365,
+     "precioAnteriorUsd": 185,
+     "cabezasAnterior": null,
+     "nota": "Cotiza en US$/tn · cámara de Bahía Blanca del 10/12/2026"
     }
    ]
   }
