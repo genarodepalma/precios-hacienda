@@ -1,6 +1,7 @@
-// Ayudante de precios: copia los precios de hacienda que publica deCampoaCampo
-// (páginas públicas "Precios de Faena" y "Precios de Invernada") y los guarda en
-// datos/precios.json (lo último) y datos/historial.json (un registro por día, para los gráficos).
+// Ayudante de precios:
+// - Hacienda: copia los precios que publica deCampoaCampo (páginas públicas "Precios de Faena" e "Invernada").
+// - Granos: copia la pizarra de la Cámara Arbitral de Cereales de la Bolsa de Comercio de Rosario.
+// Guarda todo en datos/precios.json (lo último) y datos/historial.json (un registro por día, para los gráficos).
 // Corre solo en GitHub todos los días. Sin librerías externas (Node 20).
 import { readFile, writeFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
@@ -13,6 +14,9 @@ export const SECCIONES = [
   { clave: "hembras", titulo: "Invernada · Hembras", url: `${BASE}getListadoPreciosInvernada&p=2&m=peso`, unidad: "kg" },
   { clave: "vientres", titulo: "Invernada · Vientres", url: `${BASE}getListadoPreciosInvernada&p=3&m=peso`, unidad: "cabeza" },
 ];
+
+const URL_GRANOS = "https://www.bcr.com.ar/es/mercados/mercado-de-granos/cotizaciones/cotizaciones-locales-0";
+const URL_DOLAR = "https://dolarapi.com/v1/dolares/mayorista"; // los granos se negocian con el dólar mayorista
 
 const num = (v) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
 const rango = (r) => (r && r.desde && r.hasta ? `${r.desde} – ${r.hasta}` : null);
@@ -37,6 +41,47 @@ export function interpretar(seccion, j) {
   };
 }
 
+// "$ 570.000,00" -> 570000 · "S/C" (sin cotización) -> null
+const aNumero = (t) => {
+  const limpio = String(t).replace(/[$\s]/g, "").replace(/\./g, "").replace(",", ".");
+  return limpio === "" || Number.isNaN(Number(limpio)) ? null : Number(limpio);
+};
+const sinEtiquetas = (h) => h.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const aISO = (ddmmaaaa) => { const [d, m, a] = ddmmaaaa.split("/"); return `${a}-${m}-${d}`; };
+
+// Lee la tabla de la pizarra de Rosario: columnas = días (el primero es el más reciente), filas = granos.
+// Devuelve { dias: ["2026-12-10", ...], granos: [{ grano, precios: [570000, ...] }] }
+export function interpretarPizarra(html) {
+  const tabla = html.match(/<table[\s\S]*?<\/table>/i)?.[0];
+  if (!tabla) throw new Error("Granos: no se encontró la tabla de la pizarra");
+  const filas = [...tabla.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) =>
+    [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => sinEtiquetas(c[1])));
+  const [encabezado, ...resto] = filas;
+  const dias = encabezado.slice(2).filter((t) => /^\d{2}\/\d{2}\/\d{4}$/.test(t)).map(aISO);
+  if (!dias.length) throw new Error("Granos: cambió el formato de la pizarra (no hay fechas)");
+  const granos = resto.filter((f) => f.length >= 2 + dias.length).map((f) => ({ grano: f[0], precios: f.slice(2, 2 + dias.length).map(aNumero) }));
+  if (!granos.length) throw new Error("Granos: cambió el formato de la pizarra (no hay granos)");
+  return { dias, granos };
+}
+
+const ORDEN_GRANOS = ["Soja", "Maíz", "Trigo", "Girasol", "Sorgo"];
+const corta = (iso) => { const [a, m, d] = iso.split("-"); return `${d}/${m}/${a}`; };
+
+// Arma la sección "granos" con el mismo formato que hacienda: último día con precio contra el anterior.
+function seccionGranos({ dias, granos }, dolar) {
+  const usd = (p) => (p && dolar ? Math.round((p / dolar) * 100) / 100 : null);
+  const ordenados = [...granos].sort((a, b) => (ORDEN_GRANOS.indexOf(a.grano) + 99) % 99 - (ORDEN_GRANOS.indexOf(b.grano) + 99) % 99);
+  return {
+    titulo: "Granos", unidad: "tn",
+    periodoActual: `Pizarra del ${corta(dias[0])}`, periodoAnterior: dias[1] ? `Pizarra del ${corta(dias[1])}` : null,
+    dolarActual: dolar, dolarAnterior: dolar,
+    categorias: ordenados.map((g) => ({
+      categoria: g.grano, precio: g.precios[0], precioUsd: usd(g.precios[0]), cabezas: null,
+      precioAnterior: g.precios[1] ?? null, precioAnteriorUsd: usd(g.precios[1]), cabezasAnterior: null,
+    })),
+  };
+}
+
 async function leerJSON(ruta, porDefecto) {
   try { return JSON.parse(await readFile(ruta, "utf8")); } catch { return porDefecto; }
 }
@@ -50,6 +95,23 @@ async function principal() {
     console.log(`${s.titulo}: ${secciones[s.clave].categorias.length} categorías`);
     await new Promise((ok) => setTimeout(ok, 500)); // una consulta a la vez
   }
+  // Granos (si falla, no frena la hacienda: queda el aviso en el registro y se conserva lo anterior)
+  let pizarra = null;
+  try {
+    const r = await fetch(URL_GRANOS, { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
+    if (!r.ok) throw new Error(`Granos: la página respondió ${r.status}`);
+    pizarra = interpretarPizarra(await r.text());
+    let dolar = null;
+    try { dolar = num((await (await fetch(URL_DOLAR)).json()).venta); } catch { console.warn("Granos: no se pudo traer el dólar mayorista"); }
+    secciones.granos = seccionGranos(pizarra, dolar);
+    console.log(`Granos: ${secciones.granos.categorias.length} granos, ${secciones.granos.periodoActual}`);
+  } catch (e) {
+    console.error(e.message);
+    const anterior = await leerJSON("datos/precios.json", null);
+    if (anterior?.secciones?.granos) secciones.granos = anterior.secciones.granos;
+    process.exitCode = 1; // marca la corrida con error para que GitHub avise por mail
+  }
+
   const ahora = new Date();
   const hoyAR = new Date(ahora.getTime() - 3 * 3600 * 1000).toISOString().slice(0, 10); // fecha argentina (UTC-3)
   await writeFile("datos/precios.json", JSON.stringify({ fuente: "deCampoaCampo", actualizado: ahora.toISOString(), secciones }, null, 1));
@@ -60,8 +122,18 @@ async function principal() {
   for (const [clave, s] of Object.entries(secciones)) {
     precios[clave] = Object.fromEntries(s.categorias.filter((c) => c.cabezas > 0 && c.precio > 0).map((c) => [c.categoria, c.precio]));
   }
+  delete precios.granos; // los granos se guardan con la fecha real de cada pizarra (abajo)
+  const previo = historial.registros.find((r) => r.fecha === hoyAR);
   historial.registros = historial.registros.filter((r) => r.fecha !== hoyAR);
-  historial.registros.push({ fecha: hoyAR, periodoFaena: secciones.faena.periodoActual, periodoInvernada: secciones.machos.periodoActual, precios });
+  historial.registros.push({ ...previo, fecha: hoyAR, periodoFaena: secciones.faena.periodoActual, periodoInvernada: secciones.machos.periodoActual, precios: { ...previo?.precios, ...precios } });
+  // Granos: la pizarra trae los últimos 5 días; cada precio va al día en que se negoció
+  if (pizarra) {
+    pizarra.dias.forEach((dia, i) => {
+      let reg = historial.registros.find((r) => r.fecha === dia);
+      if (!reg) { reg = { fecha: dia, precios: {} }; historial.registros.push(reg); }
+      reg.precios.granos = Object.fromEntries(pizarra.granos.filter((g) => g.precios[i]).map((g) => [g.grano, g.precios[i]]));
+    });
+  }
   historial.registros.sort((a, b) => a.fecha.localeCompare(b.fecha));
   await writeFile("datos/historial.json", JSON.stringify(historial, null, 1));
   console.log(`Guardado ${hoyAR}. Historial: ${historial.registros.length} días.`);

@@ -2,7 +2,8 @@
 
 Ayudante del sistema ganadero. Todos los días a las 19:00 (hora argentina) GitHub corre
 `leer-precios.mjs`, que copia los precios públicos de **deCampoaCampo** (Faena e Invernada:
-machos, hembras y vientres) y los guarda en:
+machos, hembras y vientres) y la **pizarra de granos de la Bolsa de Comercio de Rosario**
+(soja, maíz, trigo, girasol, sorgo; pasados a dólares con el mayorista de DolarAPI), y los guarda en:
 
 - `datos/precios.json`: los últimos precios (período actual y anterior, en pesos y dólares).
 - `datos/historial.json`: un registro por día, para los gráficos de evolución.
