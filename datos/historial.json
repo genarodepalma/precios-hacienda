@@ -58,7 +58,7 @@
      "Girasol": 647600,
      "Trigo": 331900,
      "Maíz": 292000,
-     "Cebada forrajera (Bahía Blanca)": 296094
+     "Cebada forrajera (Bahía Blanca)": 296277
     }
    }
   },
@@ -69,7 +69,7 @@
      "Soja": 570000,
      "Trigo": 336800,
      "Maíz": 291600,
-     "Cebada forrajera (Bahía Blanca)": 299330
+     "Cebada forrajera (Bahía Blanca)": 299515
     }
    }
   },
@@ -216,7 +216,7 @@
      "Soja": 565000,
      "Trigo": 340200,
      "Maíz": 292000,
-     "Cebada forrajera (Bahía Blanca)": 299330
+     "Cebada forrajera (Bahía Blanca)": 299515
     }
    }
   },
@@ -270,7 +270,7 @@
      "Soja": 560000,
      "Trigo": 339360,
      "Maíz": 291700,
-     "Cebada forrajera (Bahía Blanca)": 291240
+     "Cebada forrajera (Bahía Blanca)": 291420
     }
    }
   },
@@ -319,6 +319,60 @@
      "Vacas Nuevas con cría": 1426000,
      "Vacas 1/2 diente con cría": 1419000,
      "Vacas CUT con cría": 1108000
+    },
+    "granos": {
+     "Soja": 555000,
+     "Trigo": 330000,
+     "Maíz": 290000,
+     "Cebada forrajera (Bahía Blanca)": 291420
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-17",
+   "periodoFaena": "Cierre del 16/12/2026",
+   "periodoInvernada": "Semana 10/12 – 17/12",
+   "precios": {
+    "faena": {
+     "Novillitos hasta 390 Kg.": 4690,
+     "Novillitos 391/430 Kg.": 4370,
+     "Novillos 431/460 Kg.": 4170,
+     "Novillos 461/490 Kg.": 4190,
+     "Vaquillonas hasta 390 Kg.": 4510,
+     "Vacas Buenas": 3140,
+     "Vacas Regulares": 2980,
+     "Vacas Conserva": 2600
+    },
+    "machos": {
+     "Terneros -160 Kg.": 6640,
+     "Terneros 160-180 Kg.": 6260,
+     "Terneros 180-200 Kg.": 6090,
+     "Terneros 200-230 Kg.": 5830,
+     "Terneros 230-260 Kg.": 5570,
+     "Novillitos 260-300 Kg.": 5130,
+     "Novillitos +300 Kg.": 5060,
+     "Ternero Holando": 4050
+    },
+    "hembras": {
+     "Terneras -150 Kg.": 6010,
+     "Terneras 150-170 Kg.": 5760,
+     "Terneras 170-190 Kg.": 5610,
+     "Terneras 190-210 Kg.": 5510,
+     "Vaquillonas 210-250 Kg.": 5110,
+     "Vaquillonas 250-290 Kg.": 4820,
+     "Vaquillonas +290 Kg.": 4560,
+     "Ternera Holando": 3810
+    },
+    "vientres": {
+     "Vaquillonas Para Entorar": 1652000,
+     "Vaquillonas Preñadas": 2645000,
+     "Vacas de Invernada": 1248000,
+     "Vacas Nuevas Preñadas": 2457000,
+     "Vacas 1/2 diente Preñadas": 1984000,
+     "Vacas CUT Preñadas": 1614000,
+     "Vacas Nuevas con cría": 1489000,
+     "Vacas 1/2 diente con cría": 1390000,
+     "Vacas CUT con cría": 1135000
     }
    }
   }
