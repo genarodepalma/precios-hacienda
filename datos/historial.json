@@ -429,6 +429,54 @@
      "Vacas CUT con cría": 1104000
     }
    }
+  },
+  {
+   "fecha": "2026-12-19",
+   "periodoFaena": "Cierre del 18/12/2026",
+   "periodoInvernada": "Semana 12/12 – 19/12",
+   "precios": {
+    "faena": {
+     "Novillitos hasta 390 Kg.": 4590,
+     "Novillitos 391/430 Kg.": 4340,
+     "Novillos 431/460 Kg.": 4250,
+     "Novillos 461/490 Kg.": 4220,
+     "Vaquillonas hasta 390 Kg.": 4420,
+     "Vacas Buenas": 2920,
+     "Vacas Regulares": 2810,
+     "Vacas Conserva": 2410
+    },
+    "machos": {
+     "Terneros -160 Kg.": 6820,
+     "Terneros 160-180 Kg.": 6200,
+     "Terneros 180-200 Kg.": 6060,
+     "Terneros 200-230 Kg.": 5830,
+     "Terneros 230-260 Kg.": 5510,
+     "Novillitos 260-300 Kg.": 5150,
+     "Novillitos +300 Kg.": 5050,
+     "Ternero Holando": 4040
+    },
+    "hembras": {
+     "Terneras -150 Kg.": 6220,
+     "Terneras 150-170 Kg.": 5630,
+     "Terneras 170-190 Kg.": 5580,
+     "Terneras 190-210 Kg.": 5450,
+     "Vaquillonas 210-250 Kg.": 5130,
+     "Vaquillonas 250-290 Kg.": 4800,
+     "Vaquillonas +290 Kg.": 4580,
+     "Ternera Holando": 3690
+    },
+    "vientres": {
+     "Vaquillonas Para Entorar": 1665000,
+     "Vaquillonas Preñadas": 2617000,
+     "Vacas de Invernada": 1220000,
+     "Vacas Nuevas Preñadas": 2468000,
+     "Vacas 1/2 diente Preñadas": 1963000,
+     "Vacas CUT Preñadas": 1617000,
+     "Vacas Nuevas con cría": 1531000,
+     "Vacas 1/2 diente con cría": 1396000,
+     "Vacas CUT con cría": 1101000
+    }
+   }
   }
  ]
 }
