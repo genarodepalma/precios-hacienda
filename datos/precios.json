@@ -1,94 +1,94 @@
 {
  "fuente": "deCampoaCampo",
- "actualizado": "2026-12-27T22:25:48.083Z",
+ "actualizado": "2026-12-28T22:29:38.450Z",
  "secciones": {
   "faena": {
    "titulo": "Faena",
    "unidad": "kg",
-   "periodoActual": "Cierre del 23/12/2026",
-   "periodoAnterior": "Semana 15/12 – 22/12",
+   "periodoActual": "Cierre del 28/12/2026",
+   "periodoAnterior": "Semana 20/12 – 27/12",
    "dolarActual": 1655,
-   "dolarAnterior": 1650,
+   "dolarAnterior": 1655,
    "categorias": [
     {
      "categoria": "Novillitos hasta 390 Kg.",
-     "precio": 4250,
-     "precioUsd": 2.57,
-     "cabezas": 25,
-     "precioAnterior": 4660,
-     "precioAnteriorUsd": 2.82,
-     "cabezasAnterior": 3872
+     "precio": 4700,
+     "precioUsd": 2.84,
+     "cabezas": 7,
+     "precioAnterior": 4690,
+     "precioAnteriorUsd": 2.83,
+     "cabezasAnterior": 1241
     },
     {
      "categoria": "Novillitos 391/430 Kg.",
-     "precio": 3480,
-     "precioUsd": 2.1,
-     "cabezas": 44,
-     "precioAnterior": 4410,
-     "precioAnteriorUsd": 2.67,
-     "cabezasAnterior": 3332
-    },
-    {
-     "categoria": "Novillos 431/460 Kg.",
      "precio": 0,
      "precioUsd": 0,
      "cabezas": 0,
-     "precioAnterior": 4260,
-     "precioAnteriorUsd": 2.58,
-     "cabezasAnterior": 1055
+     "precioAnterior": 4430,
+     "precioAnteriorUsd": 2.68,
+     "cabezasAnterior": 934
+    },
+    {
+     "categoria": "Novillos 431/460 Kg.",
+     "precio": 4400,
+     "precioUsd": 2.66,
+     "cabezas": 40,
+     "precioAnterior": 4330,
+     "precioAnteriorUsd": 2.62,
+     "cabezasAnterior": 236
     },
     {
      "categoria": "Novillos 461/490 Kg.",
-     "precio": 4300,
-     "precioUsd": 2.6,
-     "cabezas": 12,
-     "precioAnterior": 4220,
-     "precioAnteriorUsd": 2.56,
-     "cabezasAnterior": 759
+     "precio": 0,
+     "precioUsd": 0,
+     "cabezas": 0,
+     "precioAnterior": 4200,
+     "precioAnteriorUsd": 2.54,
+     "cabezasAnterior": 236
     },
     {
      "categoria": "Vaquillonas hasta 390 Kg.",
-     "precio": 4430,
-     "precioUsd": 2.68,
-     "cabezas": 123,
-     "precioAnterior": 4540,
-     "precioAnteriorUsd": 2.75,
-     "cabezasAnterior": 7326
+     "precio": 4100,
+     "precioUsd": 2.48,
+     "cabezas": 4,
+     "precioAnterior": 4620,
+     "precioAnteriorUsd": 2.79,
+     "cabezasAnterior": 1923
     },
     {
      "categoria": "Vacas Buenas",
-     "precio": 2570,
-     "precioUsd": 1.55,
-     "cabezas": 14,
-     "precioAnterior": 3060,
-     "precioAnteriorUsd": 1.85,
-     "cabezasAnterior": 2560
+     "precio": 3050,
+     "precioUsd": 1.84,
+     "cabezas": 4,
+     "precioAnterior": 2960,
+     "precioAnteriorUsd": 1.79,
+     "cabezasAnterior": 421
     },
     {
      "categoria": "Vacas Regulares",
-     "precio": 2480,
-     "precioUsd": 1.5,
-     "cabezas": 64,
-     "precioAnterior": 2860,
-     "precioAnteriorUsd": 1.73,
-     "cabezasAnterior": 3897
+     "precio": 0,
+     "precioUsd": 0,
+     "cabezas": 0,
+     "precioAnterior": 2810,
+     "precioAnteriorUsd": 1.7,
+     "cabezasAnterior": 807
     },
     {
      "categoria": "Vacas Conserva",
-     "precio": 2360,
-     "precioUsd": 1.43,
-     "cabezas": 82,
-     "precioAnterior": 2530,
-     "precioAnteriorUsd": 1.53,
-     "cabezasAnterior": 1330
+     "precio": 0,
+     "precioUsd": 0,
+     "cabezas": 0,
+     "precioAnterior": 2370,
+     "precioAnteriorUsd": 1.43,
+     "cabezasAnterior": 244
     }
    ]
   },
   "machos": {
    "titulo": "Invernada · Machos",
    "unidad": "kg",
-   "periodoActual": "Semana 20/12 – 27/12",
-   "periodoAnterior": "Semana 12/12 – 19/12",
+   "periodoActual": "Semana 21/12 – 28/12",
+   "periodoAnterior": "Semana 13/12 – 20/12",
    "dolarActual": 1655,
    "dolarAnterior": 1649,
    "categorias": [
@@ -108,7 +108,7 @@
      "cabezas": 69,
      "precioAnterior": 6190,
      "precioAnteriorUsd": 3.75,
-     "cabezasAnterior": 1572
+     "cabezasAnterior": 1531
     },
     {
      "categoria": "Terneros 180-200 Kg.",
@@ -117,7 +117,7 @@
      "cabezas": 277,
      "precioAnterior": 6040,
      "precioAnteriorUsd": 3.66,
-     "cabezasAnterior": 3248
+     "cabezasAnterior": 3240
     },
     {
      "categoria": "Terneros 200-230 Kg.",
@@ -126,7 +126,7 @@
      "cabezas": 373,
      "precioAnterior": 5830,
      "precioAnteriorUsd": 3.54,
-     "cabezasAnterior": 5250
+     "cabezasAnterior": 5183
     },
     {
      "categoria": "Terneros 230-260 Kg.",
@@ -135,7 +135,7 @@
      "cabezas": 219,
      "precioAnterior": 5490,
      "precioAnteriorUsd": 3.33,
-     "cabezasAnterior": 4183
+     "cabezasAnterior": 4050
     },
     {
      "categoria": "Novillitos 260-300 Kg.",
@@ -144,7 +144,7 @@
      "cabezas": 516,
      "precioAnterior": 5150,
      "precioAnteriorUsd": 3.12,
-     "cabezasAnterior": 4383
+     "cabezasAnterior": 4145
     },
     {
      "categoria": "Novillitos +300 Kg.",
@@ -153,7 +153,7 @@
      "cabezas": 16,
      "precioAnterior": 5040,
      "precioAnteriorUsd": 3.06,
-     "cabezasAnterior": 3901
+     "cabezasAnterior": 3786
     },
     {
      "categoria": "Ternero Holando",
@@ -169,8 +169,8 @@
   "hembras": {
    "titulo": "Invernada · Hembras",
    "unidad": "kg",
-   "periodoActual": "Semana 20/12 – 27/12",
-   "periodoAnterior": "Semana 12/12 – 19/12",
+   "periodoActual": "Semana 21/12 – 28/12",
+   "periodoAnterior": "Semana 13/12 – 20/12",
    "dolarActual": 1655,
    "dolarAnterior": 1649,
    "categorias": [
@@ -188,9 +188,9 @@
      "precio": 6270,
      "precioUsd": 3.79,
      "cabezas": 274,
-     "precioAnterior": 5610,
+     "precioAnterior": 5600,
      "precioAnteriorUsd": 3.4,
-     "cabezasAnterior": 1062
+     "cabezasAnterior": 1039
     },
     {
      "categoria": "Terneras 170-190 Kg.",
@@ -199,16 +199,16 @@
      "cabezas": 144,
      "precioAnterior": 5560,
      "precioAnteriorUsd": 3.37,
-     "cabezasAnterior": 2013
+     "cabezasAnterior": 2010
     },
     {
      "categoria": "Terneras 190-210 Kg.",
      "precio": 5570,
      "precioUsd": 3.37,
      "cabezas": 214,
-     "precioAnterior": 5430,
+     "precioAnterior": 5420,
      "precioAnteriorUsd": 3.29,
-     "cabezasAnterior": 3384
+     "cabezasAnterior": 3335
     },
     {
      "categoria": "Vaquillonas 210-250 Kg.",
@@ -217,7 +217,7 @@
      "cabezas": 313,
      "precioAnterior": 5120,
      "precioAnteriorUsd": 3.1,
-     "cabezasAnterior": 4562
+     "cabezasAnterior": 4448
     },
     {
      "categoria": "Vaquillonas 250-290 Kg.",
@@ -226,16 +226,16 @@
      "cabezas": 109,
      "precioAnterior": 4800,
      "precioAnteriorUsd": 2.91,
-     "cabezasAnterior": 3701
+     "cabezasAnterior": 3652
     },
     {
      "categoria": "Vaquillonas +290 Kg.",
      "precio": 4840,
      "precioUsd": 2.92,
      "cabezas": 102,
-     "precioAnterior": 4590,
+     "precioAnterior": 4580,
      "precioAnteriorUsd": 2.78,
-     "cabezasAnterior": 1431
+     "cabezasAnterior": 1289
     },
     {
      "categoria": "Ternera Holando",
@@ -251,8 +251,8 @@
   "vientres": {
    "titulo": "Invernada · Vientres",
    "unidad": "cabeza",
-   "periodoActual": "Semana 20/12 – 27/12",
-   "periodoAnterior": "Semana 12/12 – 19/12",
+   "periodoActual": "Semana 21/12 – 28/12",
+   "periodoAnterior": "Semana 13/12 – 20/12",
    "dolarActual": 1655,
    "dolarAnterior": 1649,
    "categorias": [
@@ -270,9 +270,9 @@
      "precio": 2500000,
      "precioUsd": 1510.57,
      "cabezas": 20,
-     "precioAnterior": 2589000,
-     "precioAnteriorUsd": 1570.04,
-     "cabezasAnterior": 2691
+     "precioAnterior": 2591000,
+     "precioAnteriorUsd": 1571.26,
+     "cabezasAnterior": 2676
     },
     {
      "categoria": "Vacas de Invernada",
@@ -288,72 +288,72 @@
      "precio": 2256000,
      "precioUsd": 1363.14,
      "cabezas": 18,
-     "precioAnterior": 2257000,
-     "precioAnteriorUsd": 1368.71,
-     "cabezasAnterior": 1739
+     "precioAnterior": 2256000,
+     "precioAnteriorUsd": 1368.1,
+     "cabezasAnterior": 1731
     },
     {
      "categoria": "Vacas 1/2 diente Preñadas",
      "precio": 2360000,
      "precioUsd": 1425.98,
      "cabezas": 15,
-     "precioAnterior": 1963000,
-     "precioAnteriorUsd": 1190.42,
-     "cabezasAnterior": 128
+     "precioAnterior": 1962000,
+     "precioAnteriorUsd": 1189.81,
+     "cabezasAnterior": 126
     },
     {
      "categoria": "Vacas CUT Preñadas",
      "precio": 1829000,
      "precioUsd": 1105.14,
      "cabezas": 47,
-     "precioAnterior": 1606000,
-     "precioAnteriorUsd": 973.92,
-     "cabezasAnterior": 688
+     "precioAnterior": 1604000,
+     "precioAnteriorUsd": 972.71,
+     "cabezasAnterior": 664
     },
     {
      "categoria": "Vacas Nuevas con cría",
      "precio": 0,
      "precioUsd": 0,
      "cabezas": 0,
-     "precioAnterior": 1518000,
-     "precioAnteriorUsd": 920.56,
-     "cabezasAnterior": 745
+     "precioAnterior": 1522000,
+     "precioAnteriorUsd": 922.98,
+     "cabezasAnterior": 733
     },
     {
      "categoria": "Vacas 1/2 diente con cría",
      "precio": 0,
      "precioUsd": 0,
      "cabezas": 0,
-     "precioAnterior": 1350000,
-     "precioAnteriorUsd": 818.68,
-     "cabezasAnterior": 1869
+     "precioAnterior": 1352000,
+     "precioAnteriorUsd": 819.89,
+     "cabezasAnterior": 1840
     },
     {
      "categoria": "Vacas CUT con cría",
      "precio": 1137000,
      "precioUsd": 687.01,
      "cabezas": 96,
-     "precioAnterior": 1096000,
-     "precioAnteriorUsd": 664.65,
-     "cabezasAnterior": 3250
+     "precioAnterior": 1097000,
+     "precioAnteriorUsd": 665.25,
+     "cabezasAnterior": 3222
     }
    ]
   },
   "granos": {
    "titulo": "Granos",
    "unidad": "tn",
-   "periodoActual": "Pizarra del 22/12/2026",
-   "periodoAnterior": "Pizarra del 21/12/2026",
-   "dolarActual": 1629,
-   "dolarAnterior": 1629,
+   "periodoActual": "Pizarra del 23/12/2026",
+   "periodoAnterior": "Pizarra del 22/12/2026",
+   "dolarActual": 1630,
+   "dolarAnterior": 1630,
    "categorias": [
     {
      "categoria": "Soja",
-     "precio": 577000,
-     "precioUsd": 354.21,
+     "precio": 585000,
+     "precioUsd": 358.9,
      "cabezas": null,
-     "precioAnterior": 580000,
-     "precioAnteriorUsd": 356.05,
+     "precioAnterior": 577000,
+     "precioAnteriorUsd": 353.99,
      "cabezasAnterior": null
     },
     {
@@ -361,17 +361,17 @@
      "precio": null,
      "precioUsd": null,
      "cabezas": null,
-     "precioAnterior": 293000,
-     "precioAnteriorUsd": 179.86,
+     "precioAnterior": null,
+     "precioAnteriorUsd": null,
      "cabezasAnterior": null
     },
     {
      "categoria": "Trigo",
-     "precio": 331895,
+     "precio": 332100,
      "precioUsd": 203.74,
      "cabezas": null,
-     "precioAnterior": 328650,
-     "precioAnteriorUsd": 201.75,
+     "precioAnterior": 331895,
+     "precioAnteriorUsd": 203.62,
      "cabezasAnterior": null
     },
     {
@@ -394,13 +394,13 @@
     },
     {
      "categoria": "Cebada forrajera (Bahía Blanca)",
-     "precio": 293220,
+     "precio": 293400,
      "precioUsd": 180,
      "cabezas": null,
-     "precioAnterior": 293220,
+     "precioAnterior": 293400,
      "precioAnteriorUsd": 180,
      "cabezasAnterior": null,
-     "nota": "Cotiza en US$/tn · cámara de Bahía Blanca del 22/12/2026"
+     "nota": "Cotiza en US$/tn · cámara de Bahía Blanca del 23/12/2026"
     }
    ]
   }
