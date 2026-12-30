@@ -957,6 +957,47 @@
      "Vacas CUT Preñadas": 1829000,
      "Vacas 1/2 diente con cría": 1550000,
      "Vacas CUT con cría": 1137000
+    },
+    "granos": {
+     "Soja": 588000,
+     "Sorgo": 299700,
+     "Girasol": 631800,
+     "Trigo": 335000,
+     "Maíz": 290000,
+     "Cebada forrajera (Bahía Blanca)": 293400
+    }
+   }
+  },
+  {
+   "fecha": "2026-12-30",
+   "periodoFaena": "Cierre del 30/12/2026",
+   "periodoInvernada": "Semana 23/12 – 30/12",
+   "precios": {
+    "faena": {
+     "Novillitos hasta 390 Kg.": 4830,
+     "Novillitos 391/430 Kg.": 4330,
+     "Novillos 461/490 Kg.": 2700,
+     "Vaquillonas hasta 390 Kg.": 4580,
+     "Vacas Buenas": 2980,
+     "Vacas Regulares": 2270,
+     "Vacas Conserva": 2390
+    },
+    "machos": {
+     "Terneros 180-200 Kg.": 5880,
+     "Terneros 200-230 Kg.": 5620,
+     "Terneros 230-260 Kg.": 5170
+    },
+    "hembras": {
+     "Vaquillonas 210-250 Kg.": 5260
+    },
+    "vientres": {
+     "Vacas 1/2 diente con cría": 1550000
+    },
+    "granos": {
+     "Soja": 587000,
+     "Girasol": 632190,
+     "Trigo": 335550,
+     "Maíz": 289350
     }
    }
   }
