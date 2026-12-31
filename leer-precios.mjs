@@ -98,24 +98,49 @@ async function leerJSON(ruta, porDefecto) {
   try { return JSON.parse(await readFile(ruta, "utf8")); } catch { return porDefecto; }
 }
 
+// Pide una página con paciencia: si no contesta o da error del servidor, espera y prueba de nuevo (hasta 3 veces)
+async function traer(url, opciones = {}, intentos = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { ...opciones, signal: AbortSignal.timeout(30000) });
+      if (r.status < 500 || i >= intentos) return r;
+      console.warn(`${new URL(url).host} respondió ${r.status} (intento ${i} de ${intentos})`);
+    } catch (e) {
+      if (i >= intentos) throw e;
+      console.warn(`${new URL(url).host} no contestó (intento ${i} de ${intentos}): ${e.cause?.code || e.name}`);
+    }
+    await new Promise((ok) => setTimeout(ok, 60000));
+  }
+}
+
 async function principal() {
   const secciones = {};
-  for (const s of SECCIONES) {
-    const r = await fetch(s.url, { headers: { "User-Agent": "precios-ayudante (uso propio)", Accept: "application/json" } });
-    if (!r.ok) throw new Error(`${s.titulo}: la página respondió ${r.status}`);
-    secciones[s.clave] = interpretar(s, JSON.parse(await r.text()));
-    console.log(`${s.titulo}: ${secciones[s.clave].categorias.length} categorías`);
-    await new Promise((ok) => setTimeout(ok, 500)); // una consulta a la vez
+  const anterior = await leerJSON("datos/precios.json", null);
+  // Hacienda (si deCampoaCampo falla, se conservan los precios anteriores y se sigue con los granos)
+  let haciendaOk = true;
+  try {
+    for (const s of SECCIONES) {
+      const r = await traer(s.url, { headers: { "User-Agent": "precios-ayudante (uso propio)", Accept: "application/json" } });
+      if (!r.ok) throw new Error(`${s.titulo}: la página respondió ${r.status}`);
+      secciones[s.clave] = interpretar(s, JSON.parse(await r.text()));
+      console.log(`${s.titulo}: ${secciones[s.clave].categorias.length} categorías`);
+      await new Promise((ok) => setTimeout(ok, 500)); // una consulta a la vez
+    }
+  } catch (e) {
+    haciendaOk = false;
+    console.error(`Hacienda: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}. Quedan los precios anteriores.`);
+    for (const s of SECCIONES) if (anterior?.secciones?.[s.clave]) secciones[s.clave] = anterior.secciones[s.clave];
+    process.exitCode = 1;
   }
   // Granos (si falla, no frena la hacienda: queda el aviso en el registro y se conserva lo anterior)
   let pizarra = null;
   let cebada = null;
   try {
-    const r = await fetch(URL_GRANOS, { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
+    const r = await traer(URL_GRANOS, { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
     if (!r.ok) throw new Error(`Granos: la página respondió ${r.status}`);
     pizarra = interpretarPizarra(await r.text());
     let dolar = null;
-    try { dolar = num((await (await fetch(URL_DOLAR)).json()).venta); } catch { console.warn("Granos: no se pudo traer el dólar mayorista"); }
+    try { dolar = num((await (await traer(URL_DOLAR)).json()).venta); } catch { console.warn("Granos: no se pudo traer el dólar mayorista"); }
     secciones.granos = seccionGranos(pizarra, dolar);
     console.log(`Granos: ${secciones.granos.categorias.length} granos, ${secciones.granos.periodoActual}`);
 
@@ -123,7 +148,7 @@ async function principal() {
     try {
       cebada = [];
       for (const dia of pizarra.dias) {
-        const rc = await fetch(URL_CEBADA_BHI(dia), { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
+        const rc = await traer(URL_CEBADA_BHI(dia), { headers: { "User-Agent": "precios-ayudante (uso propio)" } });
         if (!rc.ok) throw new Error(`Cebada: la página respondió ${rc.status}`);
         cebada.push({ fecha: dia, usd: interpretarCebadaBahia(new TextDecoder("utf-8").decode(await rc.arrayBuffer())) });
         await new Promise((ok) => setTimeout(ok, 400));
@@ -145,14 +170,13 @@ async function principal() {
     }
   } catch (e) {
     console.error(e.message);
-    const anterior = await leerJSON("datos/precios.json", null);
     if (anterior?.secciones?.granos) secciones.granos = anterior.secciones.granos;
     process.exitCode = 1; // marca la corrida con error para que GitHub avise por mail
   }
 
   const ahora = new Date();
   const hoyAR = new Date(ahora.getTime() - 3 * 3600 * 1000).toISOString().slice(0, 10); // fecha argentina (UTC-3)
-  await writeFile("datos/precios.json", JSON.stringify({ fuente: "deCampoaCampo", actualizado: ahora.toISOString(), secciones }, null, 1));
+  await writeFile("datos/precios.json", JSON.stringify({ fuente: "deCampoaCampo", actualizado: haciendaOk ? ahora.toISOString() : (anterior?.actualizado ?? ahora.toISOString()), secciones }, null, 1));
 
   // Historial: un registro por día con el precio de cada categoría (solo las que tuvieron operaciones)
   const historial = await leerJSON("datos/historial.json", { fuente: "deCampoaCampo", registros: [] });
@@ -162,8 +186,10 @@ async function principal() {
   }
   delete precios.granos; // los granos se guardan con la fecha real de cada pizarra (abajo)
   const previo = historial.registros.find((r) => r.fecha === hoyAR);
-  historial.registros = historial.registros.filter((r) => r.fecha !== hoyAR);
-  historial.registros.push({ ...previo, fecha: hoyAR, periodoFaena: secciones.faena.periodoActual, periodoInvernada: secciones.machos.periodoActual, precios: { ...previo?.precios, ...precios } });
+  if (haciendaOk && secciones.faena && secciones.machos) {
+    historial.registros = historial.registros.filter((r) => r.fecha !== hoyAR);
+    historial.registros.push({ ...previo, fecha: hoyAR, periodoFaena: secciones.faena.periodoActual, periodoInvernada: secciones.machos.periodoActual, precios: { ...previo?.precios, ...precios } });
+  }
   // Granos: la pizarra trae los últimos 5 días; cada precio va al día en que se negoció
   if (pizarra) {
     pizarra.dias.forEach((dia, i) => {
